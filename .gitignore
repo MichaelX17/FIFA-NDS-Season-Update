@@ -1,0 +1,21 @@
+# ROMs, Saves, and Emulation files (DO NOT COMMIT COPYRIGHTED ASSETS)
+*.nds
+*.sav
+*.dsv
+
+# Build and extraction caches
+build/
+extracted/
+/tmp/
+
+# Python Virtual Environments & Bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# OS & Editor generated files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
