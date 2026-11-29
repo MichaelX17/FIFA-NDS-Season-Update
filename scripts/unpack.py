@@ -13,12 +13,12 @@ WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 
 def find_default_rom() -> Path:
-    for name in ("FIFA _11.nds", "fifa11.nds"):
+    for name in ("FIFA_11.nds", "FIFA _11.nds", "fifa11.nds"):
         candidate = WORKSPACE_ROOT / name
         if candidate.is_file():
             return candidate
     raise FileNotFoundError(
-        f"Could not find 'FIFA _11.nds' or 'fifa11.nds' in {WORKSPACE_ROOT}"
+        f"Could not find 'FIFA_11.nds', 'FIFA _11.nds' or 'fifa11.nds' in {WORKSPACE_ROOT}"
     )
 
 
@@ -62,7 +62,7 @@ def main() -> None:
         "--rom",
         type=Path,
         default=None,
-        help="Path to the source .nds ROM (default: FIFA _11.nds or fifa11.nds).",
+        help="Path to the source .nds ROM (default: FIFA_11.nds, FIFA _11.nds or fifa11.nds).",
     )
     parser.add_argument(
         "--out",

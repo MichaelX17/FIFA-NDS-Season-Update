@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build_fifa27.sh - Master build pipeline for FIFA 27 NDS (2026/2027 Season)
 #
-# Never modifies the original FIFA _11.nds or pristine extracted/ files.
+# Never modifies the original FIFA_11.nds or pristine extracted/ files.
 # Copies extracted/ -> build/extracted/, injects 2026/2027 rosters, graphics,
 # FIFA 27 branding, new DS/DSi icon, Game Code VF7E, console boxart, and
 # repacks into FIFA_27.nds using ndstool.
@@ -64,11 +64,16 @@ echo "[3/4] Injecting 2026/2027 rosters, graphics & FIFA 27 branding..."
   --audio-dir "$ROOT_DIR/data_26_27/audio_es" \
   --target "$ROOT_DIR/build/extracted/data/DATA"
 
+BASE_ROM="$ROOT_DIR/FIFA_11.nds"
+if [[ ! -f "$BASE_ROM" ]]; then
+  BASE_ROM="$ROOT_DIR/FIFA _11.nds"
+fi
+
 # 4. Repack into DSi-Enhanced FIFA_27.nds (preserving retail layout + decrypted ARM9i/ARM7i)
 echo "[4/4] Repacking DSi-Enhanced FIFA_27.nds..."
 "$PYTHON" "$ROOT_DIR/scripts/repack.py" \
   --src "$ROOT_DIR/build/extracted" \
-  --base-rom "$ROOT_DIR/FIFA _11.nds" \
+  --base-rom "$BASE_ROM" \
   --out "$ROOT_DIR/FIFA_27.nds"
 
 echo ""

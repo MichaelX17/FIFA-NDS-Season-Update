@@ -66,19 +66,19 @@ You can update your copy using either of two methods:
 *No installations or programming knowledge needed. Works in any web browser on Windows, Mac, Linux, Android, or iOS.*
 
 #### Step 1: Requirements
-- A clean dump of your original **FIFA 11 (USA)** ROM for Nintendo DS (`FIFA _11.nds`, Game Code: `VELE`).
+- A clean dump of your original **FIFA 11 (USA)** ROM for Nintendo DS (`FIFA_11.nds`, Game Code: `VELE`).
 - The patch file: `patches/FIFA_27_v1.0.xdelta` (located in the [`patches/`](patches/) directory or on the [GitHub Releases](../../releases) page).
 
 #### Step 2: Apply the Patch
 1. Open an online patcher in your web browser:
    - [RomPatcher.js (Marc Robledo)](https://www.marcrobledo.com/RomPatcher.js/) *(Recommended)*
    - [Hack64 Web Patcher](https://hack64.net/tools/patcher.php)
-2. In **ROM file**, choose your clean `FIFA 11 (USA).nds`.
+2. In **ROM file**, choose your clean `FIFA_11.nds` (or `FIFA 11 (USA).nds`).
 3. In **Patch file**, select `FIFA_27_v1.0.xdelta`.
 4. Click **Apply patch**.
 5. Save the resulting file as **`FIFA_27.nds`**.
 
-*(CLI alternative: if you have `pyxdelta` or `xdelta3` installed, run `python scripts/apply_patch.py` or `xdelta3 -d -s "FIFA _11.nds" patches/FIFA_27_v1.0.xdelta FIFA_27.nds`).*
+*(CLI alternative: if you have `pyxdelta` or `xdelta3` installed, run `python scripts/apply_patch.py` or `xdelta3 -d -s "FIFA_11.nds" patches/FIFA_27_v1.0.xdelta FIFA_27.nds`).*
 
 ---
 
@@ -110,10 +110,10 @@ You can update your copy using either of two methods:
    ```
 
 3. **Provide your clean FIFA 11 base ROM**:
-   Place your clean, uncompressed copy of `FIFA _11.nds` (USA, Game Code `VELE`) directly into the project root directory:
+   Place your clean, uncompressed copy of `FIFA_11.nds` (USA, Game Code `VELE`) directly into the project root directory:
    ```text
    FIFA-NDS-Season-Update/
-   ├── FIFA _11.nds        <-- Place your clean ROM here
+   ├── FIFA_11.nds        <-- Place your clean ROM here
    ├── build_fifa27.sh
    ├── data_26_27/
    ├── scripts/

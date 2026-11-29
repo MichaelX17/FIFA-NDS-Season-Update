@@ -389,7 +389,7 @@ def main() -> None:
     parser.add_argument(
         "--base-rom",
         type=Path,
-        default=WORKSPACE_ROOT / "FIFA _11.nds",
+        default=WORKSPACE_ROOT / "FIFA_11.nds" if (WORKSPACE_ROOT / "FIFA_11.nds").is_file() else WORKSPACE_ROOT / "FIFA _11.nds",
         help="Pristine original DSi-Enhanced base ROM to preserve retail binary layout & ARM9i/ARM7i.",
     )
     parser.add_argument(

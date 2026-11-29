@@ -16,7 +16,7 @@ except ImportError:
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_ROM = ROOT / "FIFA _11.nds"
+BASE_ROM = ROOT / "FIFA_11.nds" if (ROOT / "FIFA_11.nds").is_file() else ROOT / "FIFA _11.nds"
 TARGET_ROM = ROOT / "FIFA_27.nds"
 OUTPUT_DIR = ROOT / "patches"
 OUTPUT_PATCH = OUTPUT_DIR / "FIFA_27_v1.0.xdelta"
@@ -25,7 +25,7 @@ OUTPUT_PATCH = OUTPUT_DIR / "FIFA_27_v1.0.xdelta"
 def main():
     if not BASE_ROM.is_file():
         print(f"[ERROR] Base ROM not found: {BASE_ROM.name}")
-        print("Please place the clean 'FIFA _11.nds' (USA) in the root directory.")
+        print("Please place the clean 'FIFA_11.nds' (USA) in the root directory.")
         sys.exit(1)
 
     if not TARGET_ROM.is_file():

@@ -14,7 +14,7 @@ except ImportError:
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BASE = ROOT / "FIFA _11.nds"
+DEFAULT_BASE = ROOT / "FIFA_11.nds" if (ROOT / "FIFA_11.nds").is_file() else ROOT / "FIFA _11.nds"
 DEFAULT_PATCH = ROOT / "patches" / "FIFA_27_v1.0.xdelta"
 DEFAULT_OUT = ROOT / "FIFA_27.nds"
 
